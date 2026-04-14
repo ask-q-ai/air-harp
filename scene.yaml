@@ -1,0 +1,368 @@
+---
+viewport:
+  width: 640
+  height: 360
+  fit: contain
+  align: center
+features_enabled:
+  audio:
+    enabled: true
+    audio_backend: soloud
+initial_vm_state:
+  lastPluck: READY
+objects:
+- id: stage-bg
+  context: canvas
+  type: rectangle
+  position:
+    x: 0
+    y: 0
+  size:
+    width: 640
+    height: 360
+  style:
+    fillStyle: "#0D1524"
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: left-zone
+  context: canvas
+  type: rectangle
+  position:
+    x: 36
+    y: 68
+  size:
+    width: 220
+    height: 236
+  style:
+    fillStyle: "#132238"
+    strokeStyle: "#4D7FB2"
+    lineWidth: 2
+    borderRadius: 8
+- id: right-zone
+  context: canvas
+  type: rectangle
+  position:
+    x: 384
+    y: 68
+  size:
+    width: 220
+    height: 236
+  style:
+    fillStyle: "#22162F"
+    strokeStyle: "#B66C9E"
+    lineWidth: 2
+    borderRadius: 8
+- id: left-string-1-line
+  context: canvas
+  type: rectangle
+  position:
+    x: 80
+    y: 84
+  size:
+    width: 4
+    height: 204
+  style:
+    fillStyle: "#8FC5FF"
+- id: left-string-1-hit
+  context: canvas
+  type: rectangle
+  position:
+    x: 64
+    y: 84
+  size:
+    width: 36
+    height: 204
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.14
+  callbacks:
+    onHubHit: pluck_left_1
+    onClick: pluck_left_1
+  actions:
+    pluck_left_1:
+      playSound:
+        src: assets/audio/air_harp/desk-bell.wav
+        volume: 0.82
+        pitch: 0.86
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: LEFT LOW
+- id: left-string-2-line
+  context: canvas
+  type: rectangle
+  position:
+    x: 146
+    y: 84
+  size:
+    width: 4
+    height: 204
+  style:
+    fillStyle: "#8FC5FF"
+- id: left-string-2-hit
+  context: canvas
+  type: rectangle
+  position:
+    x: 130
+    y: 84
+  size:
+    width: 36
+    height: 204
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.14
+  callbacks:
+    onHubHit: pluck_left_2
+    onClick: pluck_left_2
+  actions:
+    pluck_left_2:
+      playSound:
+        src: assets/audio/air_harp/single-bell.wav
+        volume: 0.84
+        pitch: 1.0
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: LEFT MID
+- id: left-string-3-line
+  context: canvas
+  type: rectangle
+  position:
+    x: 212
+    y: 84
+  size:
+    width: 4
+    height: 204
+  style:
+    fillStyle: "#8FC5FF"
+- id: left-string-3-hit
+  context: canvas
+  type: rectangle
+  position:
+    x: 196
+    y: 84
+  size:
+    width: 36
+    height: 204
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.14
+  callbacks:
+    onHubHit: pluck_left_3
+    onClick: pluck_left_3
+  actions:
+    pluck_left_3:
+      playSound:
+        src: assets/audio/air_harp/notification-chime.wav
+        volume: 0.88
+        pitch: 1.12
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: LEFT HIGH
+- id: right-string-1-line
+  context: canvas
+  type: rectangle
+  position:
+    x: 428
+    y: 84
+  size:
+    width: 4
+    height: 204
+  style:
+    fillStyle: "#F2A7D1"
+- id: right-string-1-hit
+  context: canvas
+  type: rectangle
+  position:
+    x: 412
+    y: 84
+  size:
+    width: 36
+    height: 204
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.14
+  callbacks:
+    onHubHit: pluck_right_1
+    onClick: pluck_right_1
+  actions:
+    pluck_right_1:
+      playSound:
+        src: assets/audio/air_harp/notification-ding.wav
+        volume: 0.82
+        pitch: 0.9
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: RIGHT LOW
+- id: right-string-2-line
+  context: canvas
+  type: rectangle
+  position:
+    x: 494
+    y: 84
+  size:
+    width: 4
+    height: 204
+  style:
+    fillStyle: "#F2A7D1"
+- id: right-string-2-hit
+  context: canvas
+  type: rectangle
+  position:
+    x: 478
+    y: 84
+  size:
+    width: 36
+    height: 204
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.14
+  callbacks:
+    onHubHit: pluck_right_2
+    onClick: pluck_right_2
+  actions:
+    pluck_right_2:
+      playSound:
+        src: assets/audio/air_harp/success-chime.wav
+        volume: 0.86
+        pitch: 1.02
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: RIGHT MID
+- id: right-string-3-line
+  context: canvas
+  type: rectangle
+  position:
+    x: 560
+    y: 84
+  size:
+    width: 4
+    height: 204
+  style:
+    fillStyle: "#F2A7D1"
+- id: right-string-3-hit
+  context: canvas
+  type: rectangle
+  position:
+    x: 544
+    y: 84
+  size:
+    width: 36
+    height: 204
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.14
+  callbacks:
+    onHubHit: pluck_right_3
+    onClick: pluck_right_3
+  actions:
+    pluck_right_3:
+      playSound:
+        src: assets/audio/air_harp/completion-tone.wav
+        volume: 0.9
+        pitch: 1.14
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: RIGHT HIGH
+- id: left-finger
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (@hub.tracker.hands.left.fingers.index.tip.x ?? 0.22) * 640 }}"
+    y: "{{ (@hub.tracker.hands.left.fingers.index.tip.y ?? 0.5) * 360 }}"
+  size:
+    radius: 10
+  style:
+    fillStyle: rgba(143,197,255,0.35)
+    strokeStyle: "#8FC5FF"
+    lineWidth: 2
+- id: right-finger
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (@hub.tracker.hands.right.fingers.index.tip.x ?? 0.78) * 640 }}"
+    y: "{{ (@hub.tracker.hands.right.fingers.index.tip.y ?? 0.5) * 360 }}"
+  size:
+    radius: 10
+  style:
+    fillStyle: rgba(242,167,209,0.35)
+    strokeStyle: "#F2A7D1"
+    lineWidth: 2
+- id: title
+  context: dom
+  type: div
+  position:
+    x: 24
+    y: 20
+  properties:
+    text: AIR HARP
+  style:
+    color: "#F8FAFC"
+    fontSize: 30
+    fontFamily: monospace
+    fontWeight: bold
+- id: subtitle
+  context: dom
+  type: div
+  position:
+    x: 24
+    y: 54
+  properties:
+    text: Pluck the strings with your index fingers or click the lanes.
+  style:
+    color: rgba(248,250,252,0.72)
+    fontSize: 14
+    fontFamily: monospace
+- id: status
+  context: dom
+  type: div
+  position:
+    x: 24
+    y: 324
+  properties:
+    text: 'LAST PLUCK: {{ @vm.lastPluck }}'
+  style:
+    color: "#FFE08A"
+    fontSize: 16
+    fontFamily: monospace
+    fontWeight: bold

@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "kind": "visman",
+  "id": "air-harp",
+  "name": "Air Harp",
+  "description": "Standalone hand-tracked air harp scene package for the VisMan marketplace migration batch.",
+  "entry": "scene.yaml",
+  "tags": [
+    "music",
+    "gesture",
+    "scene"
+  ],
+  "sources": [
+    "scene.yaml",
+    "assets/audio/air_harp/desk-bell.wav",
+    "assets/audio/air_harp/single-bell.wav",
+    "assets/audio/air_harp/notification-chime.wav",
+    "assets/audio/air_harp/notification-ding.wav",
+    "assets/audio/air_harp/success-chime.wav",
+    "assets/audio/air_harp/completion-tone.wav"
+  ]
+}
